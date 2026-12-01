@@ -61,7 +61,7 @@ jobs:
       # classes/deprecated/ is the legacy FacetWP/SearchWP code, kept as-is
       # until it is removed in 4.0.0.
       - name: PHPCS
-        run: vendor/bin/phpcs --standard=.phpcs.xml --ignore='*/deprecated/*' classes to-search.php
+        run: vendor/bin/phpcs --standard=.phpcs.xml --ignore='*/deprecated/*' classes src/blocks to-search.php
 
   assets:
     name: Built assets are current

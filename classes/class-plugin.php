@@ -45,6 +45,7 @@ final class Plugin {
 		require_once $dir . 'class-sort-options.php';
 		require_once $dir . 'class-filter-query.php';
 		require_once $dir . 'class-option-counts.php';
+		require_once $dir . 'class-filter-renderer.php';
 
 		Field_Sources::init();
 		Sort_Options::init();

@@ -94,6 +94,65 @@ final class Filter_Query {
 		add_action( 'pre_get_posts', array( $this, 'filter_main_query' ), 20 );
 		add_filter( 'query_loop_block_query_vars', array( $this, 'filter_loop_query' ), 10, 3 );
 		add_filter( 'render_block_data', array( $this, 'prepare_query_block' ), 10, 1 );
+		add_filter( 'pre_render_block', array( $this, 'render_nested_query' ), 10, 3 );
+		add_filter( 'render_block_core/query', array( $this, 'keep_client_navigation' ), 20, 2 );
+	}
+
+	/**
+	 * Keeps Interactivity API client navigation on for Query Loops that hold
+	 * to-search blocks.
+	 *
+	 * Core turns navigation off for the whole page (core/router config
+	 * clientNavigationDisabled) when a Query Loop contains any block without
+	 * interactivity support, such as a theme card pattern. Filters and
+	 * pagination would then reload the page. Server-rendered cards are safe
+	 * to swap, so the setting is put back here. Return false from
+	 * `to_search_force_client_navigation` if a loop holds blocks with their own
+	 * front-end scripts that do not survive a router navigation.
+	 *
+	 * @param string $content Block HTML.
+	 * @param array  $block   Parsed block.
+	 * @return string
+	 */
+	public function keep_client_navigation( $content, $block ) {
+		$query_id = isset( $block['attrs']['queryId'] ) ? (int) $block['attrs']['queryId'] : 0;
+
+		if ( ! isset( $this->loop_keys[ $query_id ] ) && empty( $block['attrs']['query']['inherit'] ) ) {
+			return $content;
+		}
+
+		if ( empty( $block['attrs']['enhancedPagination'] ) || ! $this->has_to_search_block( $block['innerBlocks'] ?? array() ) ) {
+			return $content;
+		}
+
+		/**
+		 * Filters whether to-search keeps client navigation on for a Query Loop.
+		 *
+		 * @param bool  $force Default true.
+		 * @param array $block Parsed core/query block.
+		 */
+		if ( apply_filters( 'to_search_force_client_navigation', true, $block ) ) {
+			wp_interactivity_config( 'core/router', array( 'clientNavigationDisabled' => false ) );
+		}
+
+		return $content;
+	}
+
+	/**
+	 * Whether parsed inner blocks contain any to-search block.
+	 *
+	 * @param array $blocks Parsed blocks.
+	 * @return bool
+	 */
+	private function has_to_search_block( array $blocks ) {
+		$found = array(
+			'filters' => array(),
+			'sort'    => false,
+			'any'     => false,
+		);
+		$this->collect_keys( $blocks, $found );
+
+		return $found['any'];
 	}
 
 	/**
@@ -324,7 +383,39 @@ final class Filter_Query {
 			$parsed_block['attrs']['enhancedPagination'] = true;
 		}
 
+		// Core only adds the router region when the loop has a queryId (theme
+		// templates often leave it out).
+		if ( ! isset( $parsed_block['attrs']['queryId'] ) ) {
+			$parsed_block['attrs']['queryId'] = $query_id;
+		}
+
 		return $parsed_block;
+	}
+
+	/**
+	 * Renders nested Query Loops that hold to-search blocks through
+	 * render_block().
+	 *
+	 * For a nested block, WP_Block reads its attributes (and the queryId it
+	 * passes to children) before `render_block_data` runs, so the enhanced
+	 * pagination and queryId set in prepare_query_block() would be ignored.
+	 * render_block() applies `render_block_data` before building the block.
+	 *
+	 * @param string|null    $pre          Pre-rendered content.
+	 * @param array          $parsed_block Parsed block.
+	 * @param \WP_Block|null $parent_block Parent block.
+	 * @return string|null
+	 */
+	public function render_nested_query( $pre, $parsed_block, $parent_block ) {
+		if ( null !== $pre || null === $parent_block || 'core/query' !== ( $parsed_block['blockName'] ?? '' ) ) {
+			return $pre;
+		}
+
+		if ( ! $this->has_to_search_block( $parsed_block['innerBlocks'] ?? array() ) ) {
+			return $pre;
+		}
+
+		return render_block( $parsed_block );
 	}
 
 	/**
