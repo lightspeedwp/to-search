@@ -202,6 +202,7 @@ final class Field_Sources {
 							'label'      => $source['label'],
 							'post_types' => array_values( (array) $source['post_types'] ),
 							'type'       => $source['type'],
+							'related'    => (object) $source['related'],
 						);
 					}
 					return rest_ensure_response( $out );

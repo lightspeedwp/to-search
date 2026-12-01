@@ -321,14 +321,29 @@ final class Option_Counts {
 			$source = Field_Sources::get( $key );
 			$rows   = $wpdb->get_results(
 				$wpdb->prepare(
-					"SELECT meta_value AS v, COUNT(DISTINCT post_id) AS c
+					"SELECT DISTINCT post_id, meta_value
 					FROM {$wpdb->postmeta}
-					WHERE meta_key = %s AND post_id IN ({$id_list}) AND meta_value <> ''
-					GROUP BY meta_value",
+					WHERE meta_key = %s AND post_id IN ({$id_list}) AND meta_value <> ''",
 					$source['meta_key']
 				)
 			);
 			// phpcs:enable
+
+			// Values may be one row each or a serialized array per post.
+			$per_post = array();
+			foreach ( (array) $rows as $row ) {
+				foreach ( (array) maybe_unserialize( $row->meta_value ) as $value ) {
+					if ( is_scalar( $value ) && '' !== (string) $value ) {
+						$per_post[ (string) $value ][ (int) $row->post_id ] = true;
+					}
+				}
+			}
+
+			foreach ( $per_post as $value => $posts ) {
+				$counts[ (string) $value ] = count( $posts );
+			}
+
+			return $counts;
 		}
 
 		foreach ( (array) $rows as $row ) {
