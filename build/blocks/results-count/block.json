@@ -1,0 +1,77 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "to-search/results-count",
+  "version": "2.0.0",
+  "title": "Results Count",
+  "category": "theme",
+  "icon": "editor-ol",
+  "description": "Shows how many results the Query Loop found, e.g. \"30 trips found\".",
+  "keywords": [
+    "count",
+    "results",
+    "found",
+    "total",
+    "search"
+  ],
+  "textdomain": "to-search",
+  "ancestor": [
+    "core/query"
+  ],
+  "usesContext": [
+    "queryId",
+    "query",
+    "enhancedPagination"
+  ],
+  "supports": {
+    "html": false,
+    "interactivity": {
+      "clientNavigation": true
+    },
+    "color": {
+      "text": true,
+      "background": true,
+      "link": false
+    },
+    "spacing": {
+      "margin": true,
+      "padding": true
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true,
+      "textAlign": true
+    }
+  },
+  "attributes": {
+    "singularText": {
+      "type": "string",
+      "default": "[total] trip found",
+      "role": "content"
+    },
+    "pluralText": {
+      "type": "string",
+      "default": "[total] trips found",
+      "role": "content"
+    },
+    "noneText": {
+      "type": "string",
+      "default": "No trips found",
+      "role": "content"
+    },
+    "tagName": {
+      "type": "string",
+      "enum": [
+        "p",
+        "div",
+        "span",
+        "h2",
+        "h3",
+        "h4"
+      ],
+      "default": "p"
+    }
+  },
+  "editorScript": "file:./index.js",
+  "render": "file:./render.php"
+}
