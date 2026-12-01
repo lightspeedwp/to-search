@@ -1,0 +1,69 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "to-search/pagination",
+	"version": "2.0.0",
+	"title": "Search Pagination",
+	"category": "theme",
+	"icon": "controls-forward",
+	"description": "Page links for the Query Loop that change page without reloading, keeping the active filters and sort.",
+	"keywords": [ "pagination", "pager", "pages", "next", "search" ],
+	"textdomain": "to-search",
+	"ancestor": [ "core/query" ],
+	"usesContext": [ "queryId", "query", "enhancedPagination" ],
+	"supports": {
+		"html": false,
+		"interactivity": true,
+		"align": [ "wide", "full" ],
+		"color": {
+			"text": true,
+			"background": true,
+			"link": true
+		},
+		"spacing": {
+			"margin": true,
+			"padding": true
+		},
+		"typography": {
+			"fontSize": true,
+			"lineHeight": true
+		},
+		"layout": {
+			"allowSwitching": false,
+			"allowInheriting": false,
+			"allowVerticalAlignment": false,
+			"default": {
+				"type": "flex",
+				"justifyContent": "center"
+			}
+		}
+	},
+	"attributes": {
+		"showPrevNext": {
+			"type": "boolean",
+			"default": true
+		},
+		"prevText": {
+			"type": "string",
+			"default": "Previous page",
+			"role": "content"
+		},
+		"nextText": {
+			"type": "string",
+			"default": "Next page",
+			"role": "content"
+		},
+		"midSize": {
+			"type": "number",
+			"default": 2
+		},
+		"label": {
+			"type": "string",
+			"default": "Pagination"
+		}
+	},
+	"editorScript": "file:./index.js",
+	"style": "file:./style-index.css",
+	"viewScriptModule": "file:./view.js",
+	"render": "file:./render.php"
+}
