@@ -1,5 +1,13 @@
 <?php
 /**
+ * Legacy FacetWP/SearchWP search integration.
+ *
+ * Loaded only by TO_Search\Deprecated\Loader when FacetWP or SearchWP is active.
+ *
+ * @package to-search
+ * @deprecated 2.0.0 Use the to-search filter blocks. Removed in 4.0.0.
+ */
+/**
  * Pluggable functions for the Search, allowing you to change the layout.
  *
  * @package   	tour-operator

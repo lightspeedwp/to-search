@@ -1,5 +1,13 @@
 <?php
 /**
+ * Legacy FacetWP/SearchWP search integration.
+ *
+ * Loaded only by TO_Search\Deprecated\Loader when FacetWP or SearchWP is active.
+ *
+ * @package to-search
+ * @deprecated 2.0.0 Use the to-search filter blocks. Removed in 4.0.0.
+ */
+/**
  * Class TO_Search_Destination_Facet
  *
  * This facet Combines the continent country and the region

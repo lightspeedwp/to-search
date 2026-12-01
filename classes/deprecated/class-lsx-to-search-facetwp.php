@@ -1,5 +1,13 @@
 <?php
 /**
+ * Legacy FacetWP/SearchWP search integration.
+ *
+ * Loaded only by TO_Search\Deprecated\Loader when FacetWP or SearchWP is active.
+ *
+ * @package to-search
+ * @deprecated 2.0.0 Use the to-search filter blocks. Removed in 4.0.0.
+ */
+/**
  * LSX_TO_Search Frontend Main Class
  */
 
@@ -17,7 +25,7 @@ class LSX_TO_Search_FacetWP extends LSX_TO_Search {
 	 */
 	public function __construct() {
 		add_action( 'init', array( $this, 'set_vars' ) );
-		add_action( 'init', array( $this, 'set_facetwp_vars' ) );
+		add_action( 'init', array( $this, 'set_facetwp_vars' ), 21 ); // After FacetWP sets FWP()->helper on init 20.
 
 		add_filter( 'facetwp_indexer_row_data', array( $this, 'facetwp_index_row_data' ), 10, 2 );
 		add_filter( 'facetwp_index_row', array( $this, 'facetwp_index_row' ), 10, 2 );

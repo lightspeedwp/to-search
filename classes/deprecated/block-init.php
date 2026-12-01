@@ -1,5 +1,13 @@
 <?php
 /**
+ * Legacy FacetWP/SearchWP search integration.
+ *
+ * Loaded only by TO_Search\Deprecated\Loader when FacetWP or SearchWP is active.
+ *
+ * @package to-search
+ * @deprecated 2.0.0 Use the to-search filter blocks. Removed in 4.0.0.
+ */
+/**
  * Blocks Initializer
  *
  * Enqueue CSS/JS of all the blocks.
@@ -31,8 +39,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @since 1.0.0
  */
 function to_search_block_assets() {
-	$build_dir  = plugin_dir_path( dirname( __FILE__ ) ) . 'build/legacy/';
-	$build_url  = plugins_url( 'build/legacy/', dirname( __FILE__ ) );
+	$build_dir  = LSX_TO_SEARCH_PATH . 'build/legacy/';
+	$build_url  = LSX_TO_SEARCH_URL . 'build/legacy/';
 	$asset_file = $build_dir . 'index.asset.php';
 
 	if ( ! file_exists( $asset_file ) ) {
