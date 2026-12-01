@@ -1,0 +1,112 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "to-search/field-filter",
+  "version": "2.0.0",
+  "title": "Field Filter",
+  "category": "theme",
+  "icon": "filter",
+  "description": "Filters the Query Loop by a custom field, such as the Tour Operator country, as a dropdown, checkboxes or radio buttons.",
+  "keywords": [
+    "filter",
+    "custom field",
+    "country",
+    "facet",
+    "tour operator",
+    "search"
+  ],
+  "textdomain": "to-search",
+  "ancestor": [
+    "core/query"
+  ],
+  "usesContext": [
+    "queryId",
+    "query",
+    "enhancedPagination"
+  ],
+  "supports": {
+    "html": false,
+    "interactivity": true,
+    "color": {
+      "text": true,
+      "background": true,
+      "link": false
+    },
+    "spacing": {
+      "margin": true,
+      "padding": true
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true
+    }
+  },
+  "attributes": {
+    "source": {
+      "type": "string",
+      "default": ""
+    },
+    "label": {
+      "type": "string",
+      "default": ""
+    },
+    "showLabel": {
+      "type": "boolean",
+      "default": true
+    },
+    "displayType": {
+      "type": "string",
+      "enum": [
+        "dropdown",
+        "checkbox",
+        "radio"
+      ],
+      "default": "checkbox"
+    },
+    "allItemsText": {
+      "type": "string",
+      "default": ""
+    },
+    "showCount": {
+      "type": "boolean",
+      "default": true
+    },
+    "hideEmpty": {
+      "type": "boolean",
+      "default": false
+    },
+    "orderBy": {
+      "type": "string",
+      "enum": [
+        "label",
+        "count",
+        "menu_order"
+      ],
+      "default": "label"
+    },
+    "limitVisibleItems": {
+      "type": "boolean",
+      "default": false
+    },
+    "visibleItemsNumber": {
+      "type": "number",
+      "default": 5
+    },
+    "expandText": {
+      "type": "string",
+      "default": ""
+    },
+    "collapseText": {
+      "type": "string",
+      "default": ""
+    },
+    "applyText": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "editorScript": "file:./index.js",
+  "style": "file:./style-index.css",
+  "viewScriptModule": "file:./view.js",
+  "render": "file:./render.php"
+}

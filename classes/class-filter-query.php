@@ -272,12 +272,7 @@ final class Filter_Query {
 					'operator' => 'IN',
 				);
 			} else {
-				$source         = Field_Sources::get( $key );
-				$meta_clauses[] = array(
-					'key'     => $source['meta_key'],
-					'value'   => $filter['values'],
-					'compare' => 'IN',
-				);
+				$meta_clauses[] = $this->field_clause( Field_Sources::get( $key ), $filter['values'] );
 			}
 		}
 
@@ -295,6 +290,38 @@ final class Filter_Query {
 		}
 
 		return $vars;
+	}
+
+	/**
+	 * Builds the meta_query clause for a field filter.
+	 *
+	 * Tour Operator stores relations either as one row per related ID or as
+	 * one serialized array per post, so each value matches an exact row or a
+	 * quoted entry inside a serialized array.
+	 *
+	 * @param array    $source Field source.
+	 * @param string[] $values Selected values.
+	 * @return array
+	 */
+	private function field_clause( array $source, array $values ) {
+		$clause = array(
+			'relation' => 'OR',
+			array(
+				'key'     => $source['meta_key'],
+				'value'   => $values,
+				'compare' => 'IN',
+			),
+		);
+
+		foreach ( $values as $value ) {
+			$clause[] = array(
+				'key'     => $source['meta_key'],
+				'value'   => '"' . $value . '"',
+				'compare' => 'LIKE',
+			);
+		}
+
+		return $clause;
 	}
 
 	/**
