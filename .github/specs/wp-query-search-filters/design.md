@@ -69,7 +69,7 @@ add_filter( 'to_search_field_sources', function ( $sources ) {
 } );
 ```
 
-Built-in sources: `country` (tour), `accommodation-country` (`destination_to_accommodation`, accommodation), `duration` (`type => 'number'`, used for sorting only). The field-filter block lists the registry through `GET /to-search/v1/field-sources` (needs `edit_posts`).
+Built-in sources: `country` (tour) and `accommodation-country` (`destination_to_accommodation`, accommodation). Duration is a sort option only (see decision 5), not a field source. The field-filter block lists the registry through `GET /to-search/v1/field-sources` (needs `edit_posts`).
 
 Source types: `post_relation` (the options are the related posts) and `meta_value` (the options are the distinct meta values, labelled by a filter).
 
