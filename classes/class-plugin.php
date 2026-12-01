@@ -39,6 +39,18 @@ final class Plugin {
 	 * Hooks the plugin into WordPress.
 	 */
 	private function __construct() {
+		$dir = LSX_TO_SEARCH_PATH . 'classes/';
+
+		require_once $dir . 'class-field-sources.php';
+		require_once $dir . 'class-sort-options.php';
+		require_once $dir . 'class-filter-query.php';
+		require_once $dir . 'class-option-counts.php';
+
+		Field_Sources::init();
+		Sort_Options::init();
+		Option_Counts::init();
+		Filter_Query::instance();
+
 		add_action( 'init', array( $this, 'load_textdomain' ) );
 		add_action( 'init', array( $this, 'register_blocks' ) );
 	}
