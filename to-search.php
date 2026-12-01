@@ -4,6 +4,8 @@
  * Plugin URI:  https://www.lsdev.biz/product/tour-operator-search/
  * Description: The Tour Operator Search extension adds robust search functionality to sites, allowing filterable search by post type, category and more.
  * Version:     1.4.3
+ * Requires at least: 6.5
+ * Requires PHP: 8.0
  * Author:      LightSpeed
  * Author URI:  https://www.lsdev.biz/
  * License:     GPL3+
@@ -28,6 +30,12 @@ require_once LSX_TO_SEARCH_PATH . '/classes/class-lsx-to-search.php';
 require_once LSX_TO_SEARCH_PATH . '/includes/pluggable.php';
 
 /**
- * Block Initializer.
+ * Block Initializer (legacy FacetWP search block).
  */
 require_once LSX_TO_SEARCH_PATH . 'src/init.php';
+
+/**
+ * WP_Query search filter blocks.
+ */
+require_once LSX_TO_SEARCH_PATH . 'classes/class-plugin.php';
+\TO_Search\Plugin::instance();

@@ -3,7 +3,7 @@
     "description": "The Tour Operator Search extension adds robust search functionality to sites, allowing filterable search by post type, category and more.",
     "type": "wordpress-plugin",
     "require": {
-        "php": ">=7.2",
+        "php": ">=8.0",
         "composer/installers": "^1.7.0"
     },
     "require-dev": {

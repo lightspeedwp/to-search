@@ -2,9 +2,9 @@
 Contributors: feedmymedia
 Donate link: https://donate.lsdev.biz/
 Tags: lsx, tour operator, facetwp, search, gutenberg
-Requires at least: 5.3
+Requires at least: 6.5
 Tested up to: 5.6
-Requires PHP: 7.2
+Requires PHP: 8.0
 Stable tag: 1.4.2
 License: GPLv3 or later 
 License URI: https://www.gnu.org/licenses/gpl-3.0.en.html

@@ -31,8 +31,8 @@ if ( ! defined( 'ABSPATH' ) ) {
  * @since 1.0.0
  */
 function to_search_block_assets() {
-	$build_dir  = plugin_dir_path( dirname( __FILE__ ) ) . 'build/';
-	$build_url  = plugins_url( 'build/', dirname( __FILE__ ) );
+	$build_dir  = plugin_dir_path( dirname( __FILE__ ) ) . 'build/legacy/';
+	$build_url  = plugins_url( 'build/legacy/', dirname( __FILE__ ) );
 	$asset_file = $build_dir . 'index.asset.php';
 
 	if ( ! file_exists( $asset_file ) ) {
