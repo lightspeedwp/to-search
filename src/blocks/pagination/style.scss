@@ -1,0 +1,14 @@
+.to-search-pagination {
+	align-items: center;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5em;
+
+	.page-numbers {
+		padding: 0.25em 0.5em;
+	}
+
+	.page-numbers.current {
+		font-weight: 700;
+	}
+}
