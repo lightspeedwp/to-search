@@ -39,7 +39,15 @@ final class Plugin {
 	 * Hooks the plugin into WordPress.
 	 */
 	private function __construct() {
+		add_action( 'init', array( $this, 'load_textdomain' ) );
 		add_action( 'init', array( $this, 'register_blocks' ) );
+	}
+
+	/**
+	 * Loads translations from the plugin's languages folder.
+	 */
+	public function load_textdomain() {
+		load_plugin_textdomain( 'to-search', false, basename( LSX_TO_SEARCH_PATH ) . '/languages' );
 	}
 
 	/**

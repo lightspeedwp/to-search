@@ -42,6 +42,27 @@ jobs:
         run: |
           git ls-files '*.php' ':!:vendor/**' | xargs -r -n1 -P4 php -l
 
+  phpcs:
+    name: Coding standards
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - uses: shivammathur/setup-php@v2
+        with:
+          php-version: '8.4'
+          coverage: none
+          tools: composer
+
+      - run: composer install --no-interaction --no-progress
+
+      # classes/deprecated/ is the legacy FacetWP/SearchWP code, kept as-is
+      # until it is removed in 4.0.0.
+      - name: PHPCS
+        run: vendor/bin/phpcs --standard=.phpcs.xml --ignore='*/deprecated/*' classes to-search.php
+
   assets:
     name: Built assets are current
     runs-on: ubuntu-latest

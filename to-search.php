@@ -1,5 +1,5 @@
 <?php
-/*
+/**
  * Plugin Name: LSX Tour Operator Search
  * Plugin URI:  https://www.lsdev.biz/product/tour-operator-search/
  * Description: The Tour Operator Search extension adds robust search functionality to sites, allowing filterable search by post type, category and more.
@@ -12,6 +12,8 @@
  * License URI: https://www.gnu.org/licenses/gpl-3.0.html
  * Text Domain: to-search
  * Domain Path: /languages/
+ *
+ * @package to-search
  */
 
 // If this file is called directly, abort.
@@ -24,18 +26,15 @@ define( 'LSX_TO_SEARCH_CORE', __FILE__ );
 define( 'LSX_TO_SEARCH_URL', plugin_dir_url( __FILE__ ) );
 define( 'LSX_TO_SEARCH_VER', '1.4.3' );
 
-/* ======================= Below is the Plugin Class init ========================= */
-
-require_once LSX_TO_SEARCH_PATH . '/classes/class-lsx-to-search.php';
-require_once LSX_TO_SEARCH_PATH . '/includes/pluggable.php';
-
-/**
- * Block Initializer (legacy FacetWP search block).
- */
-require_once LSX_TO_SEARCH_PATH . 'src/init.php';
-
 /**
  * WP_Query search filter blocks.
  */
 require_once LSX_TO_SEARCH_PATH . 'classes/class-plugin.php';
 \TO_Search\Plugin::instance();
+
+/**
+ * Deprecated FacetWP/SearchWP integration, loaded only when either plugin is
+ * active. Removed in 4.0.0.
+ */
+require_once LSX_TO_SEARCH_PATH . 'classes/deprecated/class-deprecated-loader.php';
+\TO_Search\Deprecated\Loader::init();

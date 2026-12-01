@@ -25,7 +25,7 @@
 	<exclude-pattern>*/tribe-events/*</exclude-pattern>
 	<exclude-pattern>*/.github/*</exclude-pattern>
 	<exclude-pattern>gulpfile\.js</exclude-pattern>
-	<exclude-pattern>*/wp-content/*</exclude-pattern>
+	<exclude-pattern type="relative">^wp-content/*</exclude-pattern>
 	<exclude-pattern>*.css*</exclude-pattern>
 	<exclude-pattern>*.js*</exclude-pattern>
 	<exclude-pattern type="relative">^build/*</exclude-pattern>
@@ -43,11 +43,6 @@
 		
 	<rule ref="WordPress-Extra" />
 
-	<!-- Not interested in whitespace issues in JS and CSS files at the moment -->
-	<rule ref="Squiz.WhiteSpace">
-		<exclude-pattern>*\.css</exclude-pattern>
-		<exclude-pattern>*\.js</exclude-pattern>
-	</rule>
 	<rule ref="WordPress.WhiteSpace">
 		<exclude-pattern>*\.css</exclude-pattern>
 		<exclude-pattern>*\.js</exclude-pattern>
@@ -63,4 +58,12 @@
     <rule ref="WordPress.WP.DeprecatedFunctions"/>
 	
 	<rule ref="PHPCompatibilityWP"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="to-search"/>
+			</property>
+		</properties>
+	</rule>
 </ruleset>

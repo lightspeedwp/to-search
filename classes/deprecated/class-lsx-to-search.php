@@ -1,4 +1,12 @@
 <?php
+/**
+ * Legacy FacetWP/SearchWP search integration.
+ *
+ * Loaded only by TO_Search\Deprecated\Loader when FacetWP or SearchWP is active.
+ *
+ * @package to-search
+ * @deprecated 2.0.0 Use the to-search filter blocks. Removed in 4.0.0.
+ */
 if ( ! class_exists( 'LSX_TO_Search' ) ) {
 	/**
 	 * LSX Search Main Class
@@ -59,22 +67,22 @@ if ( ! class_exists( 'LSX_TO_Search' ) ) {
 		 */
 		public function __construct() {
 			add_action( 'init', array( $this, 'set_vars' ) );
-			add_action( 'init', array( $this, 'set_facetwp_vars' ) );
+			add_action( 'init', array( $this, 'set_facetwp_vars' ), 21 ); // After FacetWP sets FWP()->helper on init 20.
 
 			// Make TO last plugin to load.
 			add_action( 'activated_plugin', array( $this, 'activated_plugin' ) );
 
 			add_action( 'init', array( $this, 'load_plugin_textdomain' ) );
-			require_once( LSX_TO_SEARCH_PATH . '/classes/class-lsx-to-search-admin.php' );
+			require_once( LSX_TO_SEARCH_PATH . 'classes/deprecated/class-lsx-to-search-admin.php' );
 			if ( ! is_admin() ) {
-				require_once( LSX_TO_SEARCH_PATH . '/classes/class-lsx-to-search-frontend.php' );
+				require_once( LSX_TO_SEARCH_PATH . 'classes/deprecated/class-lsx-to-search-frontend.php' );
 			}
-			require_once( LSX_TO_SEARCH_PATH . '/classes/class-lsx-to-search-facetwp.php' );
+			require_once( LSX_TO_SEARCH_PATH . 'classes/deprecated/class-lsx-to-search-facetwp.php' );
 
 			// flush_rewrite_rules()
 			register_activation_hook( LSX_TO_SEARCH_CORE, array( $this, 'register_activation_hook' ) );
 
-			//require_once(LSX_TO_SEARCH_PATH . '/classes/class-to-search-destination-facet.php');
+			//require_once(LSX_TO_SEARCH_PATH . 'classes/deprecated/class-to-search-destination-facet.php');
 			//add_action( 'facetwp_facet_types', array( $this, 'register_facet' ) );
 		}
 		/**
