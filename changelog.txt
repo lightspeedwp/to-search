@@ -1,5 +1,31 @@
 # Change log
 
+## [[2.0.0]](https://github.com/lightspeedwp/to-search/releases/tag/2.0.0) - Unreleased
+
+### Added
+- Query Loop blocks that filter with `WP_Query`, so no FacetWP or SearchWP index is needed:
+  - `to-search/taxonomy-filter` and `to-search/field-filter`: dropdown, checkbox (multi-select) or radio (single-select) displays, with contextual counts, greyed or hidden empty options, ordering, include/exclude terms and a "show more" limit.
+  - `to-search/results-count`: "[total] trips found", with editable singular, plural and none text and `[total]`, `[lower]`, `[upper]`, `[page]` and `[pages]` tokens.
+  - `to-search/sort`: an order-by dropdown built from the sort registry.
+  - `to-search/pagination`: page links that change page without reloading.
+- URL contract: `filter-{taxonomy}=a,b`, `filter-{field}=id,id` and `sort={key}`. Values within a filter are ORed and filters are ANDed. Only public taxonomies, registered field sources and registered sort keys are read.
+- `to_search_field_sources`, `to_search_sort_options`, `to_search_option_counts`, `to_search_force_client_navigation` and `to_search_load_legacy` filters, plus `GET /to-search/v1/field-sources` and `/sort-options` for the editor.
+- Built-in Tour Operator sources: `country` (tour) and `accommodation-country`. Both work with relation meta stored as one row per ID or as a serialized array.
+- "Tour search with filters" block pattern.
+- Filters and pagination navigate with the Interactivity API router. Filters still work without JavaScript, through an "Apply filters" button.
+
+### Changed
+- Block build moved to the ls-plugin layout: `src/blocks/<block>/block.json`, `webpack.config.cjs`, script modules, and `build/blocks/<block>/`. The legacy block now builds to `build/legacy/`.
+- Requires WordPress 6.5 and PHP 8.0. CI tests PHP 8.0–8.4 and runs ESLint, Stylelint and PHPCS.
+- `.browserslistrc` now uses `@wordpress/browserslist-config`.
+
+### Deprecated
+- The FacetWP and SearchWP integration (classes, pluggable functions, the `to-search/to-search-block` block and the TO search settings) moved to `classes/deprecated/`. It loads only when FacetWP or SearchWP is active, shows a notice, and will be removed in 4.0.0.
+
+### Fixed
+- The legacy FacetWP code fataled with current FacetWP (`FWP()->helper` is null on `init` 10). It now runs on `init` 21.
+- The PHPCS ruleset added every Squiz whitespace sniff, and excluded the whole plugin when it was checked out under `wp-content`.
+
 ## [[1.4.3]](https://github.com/lightspeedwp/to-search/releases/tag/1.4.3) - Unreleased
 
 ### Added

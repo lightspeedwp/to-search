@@ -1,11 +1,11 @@
 === LSX Tour Operator Search ===
 Contributors: feedmymedia
 Donate link: https://donate.lsdev.biz/
-Tags: lsx, tour operator, facetwp, search, gutenberg
+Tags: tour operator, search, filters, query loop, blocks
 Requires at least: 6.5
 Tested up to: 5.6
 Requires PHP: 8.0
-Stable tag: 1.4.2
+Stable tag: 2.0.0
 License: GPLv3 or later 
 License URI: https://www.gnu.org/licenses/gpl-3.0.en.html
 
@@ -13,11 +13,19 @@ Welcome to the [Tour Operator Search extension](https://tour-operator.lsdev.biz/
 
 If you haven't yet had the chance to [install and configure the Tour Operator Plugin](https://tour-operator.lsdev.biz), you should do that before proceeding here! 
 
-So here's a little info on the Tour Operator Search Extension; it adds robust search functionality to your Tour Operator website by enhancing Search capabilities. 
+Tour Operator Search adds filter blocks to the Query Loop block, so visitors can narrow tours, accommodation and destinations without a page reload. It filters with WP_Query, so no search index (FacetWP or SearchWP) is needed.
 
-Our favourite part, the Search extension is integrated with FacetWP. So if you are looking to display filters on your search results, this is the plugin for you. 
+Blocks (add them inside a Query Loop):
 
-Remember that in order to use this, the FacetWP plugin installed. The [Tour Operator plugin](https://tour-operator.lsdev.biz/) adds settings to enable or disable facets/filters on archive pages.
+* Taxonomy Filter - a taxonomy (e.g. Safari Style, Type of Traveller, Time of Year, Budget) as a dropdown, checkboxes (multi-select) or radio buttons (single select), with result counts.
+* Field Filter - a registered custom field, such as the Tour Operator Country, with the same displays.
+* Results Count - "30 trips found", with your own singular, plural and no-results text.
+* Sort - an order-by dropdown (name, duration, price, date).
+* Search Pagination - page links that change page without reloading.
+
+The "Tour search with filters" pattern puts them together.
+
+The FacetWP and SearchWP integration is deprecated since 2.0.0. It still loads when either plugin is active, and will be removed in 4.0.0.
 
 == Works with the LSX Theme == 
 
@@ -57,3 +65,11 @@ Visit the [Tour Operator Search Plugin on Github](https://github.com/lightspeedd
 1. The Settings Panel for Tour Operator Search
 2. Tour Operator Search Edit Page
 3. Tour Operator Search Widget Frontend
+
+== Changelog ==
+
+= 2.0.0 =
+* New: Taxonomy Filter, Field Filter, Results Count, Sort and Search Pagination blocks for the Query Loop, filtering with WP_Query and navigating with the Interactivity API.
+* New: "Tour search with filters" block pattern.
+* Deprecated: the FacetWP and SearchWP integration, now loaded only when either plugin is active. It will be removed in 4.0.0.
+* Changed: requires WordPress 6.5 and PHP 8.0.

@@ -1,6 +1,6 @@
 {
   "name": "to-search",
-  "version": "1.4.3",
+  "version": "2.0.0",
   "description": "Tour Operators add-on for LSX",
   "scripts": {
     "build": "wp-scripts build --experimental-modules --config webpack.config.cjs",
@@ -8,7 +8,7 @@
     "build:css": "gulp compile-css",
     "build:js": "gulp compile-js",
     "build:legacy": "gulp build",
-    "build:pot": "wp-scripts makepot",
+    "build:pot": "gulp wordpress-pot",
     "build:mo": "wp i18n make-mo languages",
     "lint:js": "wp-scripts lint-js src --ignore-pattern \"src/legacy/**\" --no-error-on-unmatched-pattern",
     "lint:css": "wp-scripts lint-style \"src/**/*.scss\" --ignore-pattern \"src/legacy/**\" --allow-empty-input",
