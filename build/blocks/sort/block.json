@@ -1,0 +1,89 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "to-search/sort",
+  "version": "2.0.0",
+  "title": "Sort",
+  "category": "theme",
+  "icon": "sort",
+  "description": "An order-by dropdown for the Query Loop, e.g. name or duration.",
+  "keywords": [
+    "sort",
+    "order",
+    "orderby",
+    "search"
+  ],
+  "textdomain": "to-search",
+  "ancestor": [
+    "core/query"
+  ],
+  "usesContext": [
+    "queryId",
+    "query",
+    "enhancedPagination"
+  ],
+  "supports": {
+    "html": false,
+    "interactivity": true,
+    "color": {
+      "text": true,
+      "background": true,
+      "link": false
+    },
+    "spacing": {
+      "margin": true,
+      "padding": true
+    },
+    "typography": {
+      "fontSize": true,
+      "lineHeight": true
+    }
+  },
+  "attributes": {
+    "label": {
+      "type": "string",
+      "default": "Sort by",
+      "role": "content"
+    },
+    "options": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          }
+        }
+      },
+      "default": [
+        {
+          "key": "title-asc",
+          "label": ""
+        },
+        {
+          "key": "title-desc",
+          "label": ""
+        },
+        {
+          "key": "duration-asc",
+          "label": ""
+        },
+        {
+          "key": "duration-desc",
+          "label": ""
+        }
+      ]
+    },
+    "applyText": {
+      "type": "string",
+      "default": ""
+    }
+  },
+  "editorScript": "file:./index.js",
+  "style": "file:./style-index.css",
+  "viewScriptModule": "file:./view.js",
+  "render": "file:./render.php"
+}
