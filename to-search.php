@@ -1,5 +1,5 @@
 <?php
-/*
+/**
  * Plugin Name: LSX Tour Operator Search
  * Plugin URI:  https://www.lsdev.biz/product/tour-operator-search/
  * Description: The Tour Operator Search extension adds robust search functionality to sites, allowing filterable search by post type, category and more.
@@ -12,6 +12,8 @@
  * License URI: https://www.gnu.org/licenses/gpl-3.0.html
  * Text Domain: to-search
  * Domain Path: /languages/
+ *
+ * @package to-search
  */
 
 // If this file is called directly, abort.
