@@ -229,7 +229,7 @@ final class Filter_Renderer {
 	 * @param string $url   Current URL without page number.
 	 * @param string $param This filter's parameter.
 	 */
-	private static function hidden_inputs( $url, $param ) {
+	public static function hidden_inputs( $url, $param ) {
 		$query = wp_parse_url( $url, PHP_URL_QUERY );
 		if ( ! $query ) {
 			return;

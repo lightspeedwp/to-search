@@ -33,6 +33,33 @@ final class Sort_Options {
 	 */
 	public static function init() {
 		add_filter( 'posts_clauses', array( __CLASS__, 'posts_clauses' ), 20, 2 );
+		add_action( 'rest_api_init', array( __CLASS__, 'register_rest_route' ) );
+	}
+
+	/**
+	 * Registers GET /to-search/v1/sort-options for the block editor.
+	 */
+	public static function register_rest_route() {
+		register_rest_route(
+			'to-search/v1',
+			'/sort-options',
+			array(
+				'methods'             => \WP_REST_Server::READABLE,
+				'permission_callback' => static function () {
+					return current_user_can( 'edit_posts' );
+				},
+				'callback'            => static function () {
+					$out = array();
+					foreach ( self::all() as $key => $option ) {
+						$out[] = array(
+							'key'   => $key,
+							'label' => $option['label'],
+						);
+					}
+					return rest_ensure_response( $out );
+				},
+			)
+		);
 	}
 
 	/**
