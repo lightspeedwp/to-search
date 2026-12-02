@@ -1,4 +1,4 @@
-=== LSX Tour Operator Search ===
+=== Tour Operator Search ===
 Contributors: feedmymedia
 Donate link: https://donate.lsdev.biz/
 Tags: tour operator, search, filters, query loop, blocks

@@ -1,6 +1,6 @@
 <?php
 /**
- * Plugin Name: LSX Tour Operator Search
+ * Plugin Name: Tour Operator Search
  * Plugin URI:  https://www.lsdev.biz/product/tour-operator-search/
  * Description: Filter, count, sort and paginate Tour Operator Query Loops with blocks, using WP_Query (no search index). The FacetWP/SearchWP integration is deprecated.
  * Version:     2.0.0
