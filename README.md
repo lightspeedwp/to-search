@@ -57,3 +57,61 @@ Visit the [Tour Operator Search Plugin on Github](https://github.com/lightspeedd
 
 ## Like what you see?
 <a href="https://www.lsdev.biz/contact/"><img src="https://www.lsdev.biz/wp-content/uploads/2020/02/work-with-lightspeed.png" width="850" alt="Work with us at LightSpeed"></a>
+
+## Filter blocks (2.0.0)
+
+Add these blocks inside a **Query Loop**. They filter with `WP_Query`, so no search index is needed, and they change the results without reloading the page (Interactivity API router).
+
+| Block | What it does |
+| --- | --- |
+| Taxonomy Filter (`to-search/taxonomy-filter`) | Filters by a taxonomy. Shows as a dropdown, checkboxes (multi-select) or radio buttons (single select), with result counts. |
+| Field Filter (`to-search/field-filter`) | Filters by a registered custom field, e.g. Country (`destination_to_tour`). |
+| Results Count (`to-search/results-count`) | "30 trips found". Singular, plural and none text are editable; tokens `[total]`, `[lower]`, `[upper]`, `[page]`, `[pages]`. |
+| Sort (`to-search/sort`) | An order-by dropdown: Name A-Z / Z-A, Duration low-high / high-low, Price, Newest. |
+| Search Pagination (`to-search/pagination`) | Page links that keep the filters and sort and change page without reloading. |
+
+The **Tour search with filters** pattern combines them.
+
+### URL parameters
+
+- `filter-{taxonomy}=slug,slug` (public taxonomies only)
+- `filter-{field}=value,value` (registered field sources only; Country uses destination post IDs)
+- `sort={key}` (registered sort options only)
+
+### Extending
+
+```php
+// Add a custom field filter source.
+add_filter( 'to_search_field_sources', function ( $sources ) {
+	$sources['region'] = array(
+		'label'      => 'Region',
+		'meta_key'   => 'destination_to_tour',
+		'post_types' => array( 'tour' ),
+		'type'       => 'post_relation',
+		'related'    => array( 'post_type' => 'destination' ),
+	);
+	return $sources;
+} );
+
+// Add a sort option.
+add_filter( 'to_search_sort_options', function ( $options ) {
+	$options['price-asc']['label'] = 'Cheapest first';
+	return $options;
+} );
+```
+
+### Deprecated FacetWP / SearchWP integration
+
+The old integration lives in `classes/deprecated/`. It loads only when FacetWP or SearchWP is active (override with the `to_search_load_legacy` filter) and will be removed in **4.0.0**.
+
+### Development
+
+```bash
+npm ci
+npm run build      # blocks (build/blocks) and legacy block (build/legacy)
+npx gulp build     # legacy CSS/JS in assets/
+npm run lint:js && npm run lint:css
+composer install && vendor/bin/phpcs --standard=.phpcs.xml --ignore='*/deprecated/*' classes src/blocks to-search.php
+```
+
+The specification is in [.github/specs/wp-query-search-filters](.github/specs/wp-query-search-filters/proposal.md).

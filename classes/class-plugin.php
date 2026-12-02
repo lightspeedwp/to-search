@@ -55,6 +55,24 @@ final class Plugin {
 
 		add_action( 'init', array( $this, 'load_textdomain' ) );
 		add_action( 'init', array( $this, 'register_blocks' ) );
+		add_action( 'init', array( $this, 'register_patterns' ) );
+	}
+
+	/**
+	 * Registers the patterns in patterns/*.php.
+	 */
+	public function register_patterns() {
+		register_block_pattern_category(
+			'to-search',
+			array( 'label' => __( 'Tour Operator Search', 'to-search' ) )
+		);
+
+		foreach ( (array) glob( LSX_TO_SEARCH_PATH . 'patterns/*.php' ) as $file ) {
+			$pattern = require $file;
+			if ( is_array( $pattern ) && ! empty( $pattern['content'] ) ) {
+				register_block_pattern( 'to-search/' . basename( $file, '.php' ), $pattern );
+			}
+		}
 	}
 
 	/**
