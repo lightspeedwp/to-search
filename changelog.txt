@@ -9,12 +9,17 @@
 - Cleared all 20 Dependabot alerts, including a critical `babel-traverse` advisory and eight highs. Every one came from `cgb-scripts`, abandoned upstream since 2020, or from packages pinned as fake direct dependencies.
 
 ### Changed
+- Renamed the plugin from "LSX Tour Operator Search" to "Tour Operator Search". The slug and the `to-search` text domain are unchanged.
 - Migrated the block build from `cgb-scripts` to `@wordpress/scripts`. Build output moves from `dist/blocks.*.build.*` to `build/`, and the entry point from `src/blocks.js` to `src/index.js`.
 - The block script now imports from `@wordpress/blocks`, `@wordpress/i18n`, `@wordpress/block-editor` and `@wordpress/components` instead of reading the `wp` globals, so the generated dependency array is correct.
 - `InspectorControls` now comes from `@wordpress/block-editor` rather than `wp.editor`, deprecated since WordPress 5.3.
 - Block assets are registered from the generated `build/index.asset.php`, so dependencies and the cache-busting version follow the built file. The previous registration passed `null` as the version and hardcoded its dependency list.
 - Rebuilt the theme asset gulpfile on gulp 5; the previous one used gulp 3 task syntax and could not run.
 - Node pinned to 24.20.0, the current LTS line.
+
+### Fixed
+- Fatal error `Call to a member function get_facets() on null` on `init` with FacetWP 4.x. FacetWP only creates `FWP()->helper` on `init` at priority 20, so the facet lookup now runs at priority 25 in every search class and checks that the helper exists first.
+- Replaced a deprecated `(boolean)` cast with `(bool)` in the frontend class.
 
 ### Removed
 - The `dependencies` block. acorn, atob, braces, debug, extend, fstream, hoek, lodash, minimatch, minimist, natives, randomatic and tar were never imported by any source file - they were leftover `npm audit fix` pins.

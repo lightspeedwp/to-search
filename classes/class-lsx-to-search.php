@@ -59,7 +59,8 @@ if ( ! class_exists( 'LSX_TO_Search' ) ) {
 		 */
 		public function __construct() {
 			add_action( 'init', array( $this, 'set_vars' ) );
-			add_action( 'init', array( $this, 'set_facetwp_vars' ) );
+			// FacetWP builds FWP()->helper on init at priority 20, so read facets after that.
+			add_action( 'init', array( $this, 'set_facetwp_vars' ), 25 );
 
 			// Make TO last plugin to load.
 			add_action( 'activated_plugin', array( $this, 'activated_plugin' ) );
@@ -98,7 +99,7 @@ if ( ! class_exists( 'LSX_TO_Search' ) ) {
 		 */
 		public function set_facetwp_vars() {
 			$facet_data = null;
-			if ( class_exists( 'FacetWP' ) ) {
+			if ( function_exists( 'FWP' ) && isset( FWP()->helper ) ) {
 				$facet_data = FWP()->helper->get_facets();
 			}
 			$this->facet_data['search_form'] = array(

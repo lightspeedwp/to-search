@@ -17,7 +17,7 @@ class LSX_TO_Search_FacetWP extends LSX_TO_Search {
 	 */
 	public function __construct() {
 		add_action( 'init', array( $this, 'set_vars' ) );
-		add_action( 'init', array( $this, 'set_facetwp_vars' ) );
+		add_action( 'init', array( $this, 'set_facetwp_vars' ), 25 );
 
 		add_filter( 'facetwp_indexer_row_data', array( $this, 'facetwp_index_row_data' ), 10, 2 );
 		add_filter( 'facetwp_index_row', array( $this, 'facetwp_index_row' ), 10, 2 );
