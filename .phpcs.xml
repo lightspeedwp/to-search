@@ -33,8 +33,8 @@
 	<!-- Check up to 8 files simultaneously. -->
 	<arg name="parallel" value="8" />
 		
-	<config name="minimum_supported_wp_version" value="5.3" />
-	<config name="testVersion" value="7.0-" />
+	<config name="minimum_supported_wp_version" value="6.5" />
+	<config name="testVersion" value="8.0-" />
 
 	<rule ref="WordPress">
 		<exclude name="WordPress.WP.GlobalVariablesOverride.Prohibited" />

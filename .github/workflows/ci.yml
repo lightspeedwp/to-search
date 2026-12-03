@@ -24,8 +24,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # composer.json declares php >=7.2, so the floor is tested too.
-        php: ['7.2', '7.4', '8.0', '8.2', '8.3', '8.4']
+        # composer.json declares php >=8.0, so the floor is tested too.
+        php: ['8.0', '8.2', '8.3', '8.4']
     steps:
       - uses: actions/checkout@v7
         with:
@@ -56,6 +56,9 @@ jobs:
           cache: npm
 
       - run: npm ci
+
+      - name: Lint JS and SCSS
+        run: npm run lint:js && npm run lint:css
 
       - name: Rebuild CSS and JS
         run: npm run build && npx gulp build
