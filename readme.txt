@@ -1,4 +1,4 @@
-=== LSX Tour Operator Search ===
+=== Tour Operator Search ===
 Contributors: feedmymedia
 Donate link: https://donate.lsdev.biz/
 Tags: lsx, tour operator, facetwp, search, gutenberg

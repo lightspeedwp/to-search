@@ -10,7 +10,7 @@ class LSX_TO_Search_Admin extends LSX_TO_Search {
 	 */
 	public function __construct() {
 		add_action( 'init', array( $this, 'set_vars' ) );
-		add_action( 'init', array( $this, 'set_facetwp_vars' ) );
+		add_action( 'init', array( $this, 'set_facetwp_vars' ), 25 );
 
 		add_action( 'admin_init', array( $this, 'admin_init' ) );
 

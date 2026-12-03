@@ -39,7 +39,7 @@ class LSX_TO_Search_Frontend extends LSX_TO_Search {
 	 */
 	public function __construct() {
 		add_action( 'init', array( $this, 'set_vars' ) );
-		add_action( 'init', array( $this, 'set_facetwp_vars' ) );
+		add_action( 'init', array( $this, 'set_facetwp_vars' ), 25 );
 		add_action( 'init', array( $this, 'remove_posts_and_pages_from_search' ), 99 );
 
 		add_action( 'lsx_to_settings_current_tab', array( $this, 'set_settings_current_tab' ) );
@@ -800,7 +800,7 @@ class LSX_TO_Search_Frontend extends LSX_TO_Search {
 		$display_search_field = true;
 
 		if ( isset( $atts['search_field'] ) ) {
-			$display_search_field = (boolean) $atts['search_field'];
+			$display_search_field = (bool) $atts['search_field'];
 		}
 
 		$facets = false;
