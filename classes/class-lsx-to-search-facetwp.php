@@ -1,49 +1,50 @@
 <?php
 /**
- * LSX_TO_Search Frontend Main Class
+ * FacetWP integration for Tour Operator.
+ *
+ * Indexes Tour Operator connections (destination titles and depths, prices
+ * and durations), renders the destination facet as countries with their
+ * regions, and prefixes price sliders with the Tour Operator currency.
+ *
+ * @package to-search
  */
 
-class LSX_TO_Search_FacetWP extends LSX_TO_Search {
+/**
+ * FacetWP integration for Tour Operator.
+ */
+class LSX_TO_Search_FacetWP {
 
 	/**
-	 * Holds the current search slug, if any
-	 *
-	 * @var      string
-	 */
-	public $search_slug = false;
-
-	/**
-	 * Constructor
+	 * Constructor.
 	 */
 	public function __construct() {
-		add_action( 'init', array( $this, 'set_vars' ) );
-		add_action( 'init', array( $this, 'set_facetwp_vars' ), 25 );
-
 		add_filter( 'facetwp_indexer_row_data', array( $this, 'facetwp_index_row_data' ), 10, 2 );
 		add_filter( 'facetwp_index_row', array( $this, 'facetwp_index_row' ), 10, 2 );
-
-		add_filter( 'facetwp_sort_options', array( $this, 'facet_sort_options' ), 10, 2 );
-
-		add_filter( 'facetwp_pager_html', array( $this, 'facetwp_pager_html' ), 10, 2 );
-		add_filter( 'facetwp_result_count', array( $this, 'facetwp_result_count' ), 10, 2 );
-
 		add_filter( 'facetwp_facet_html', array( $this, 'destination_facet_html' ), 10, 2 );
-		add_filter( 'facetwp_facet_html', array( $this, 'slide_facet_html' ), 10, 2 );
-		add_filter( 'facetwp_facet_html', array( $this, 'search_facet_html' ), 10, 2 );
-		add_filter( 'facetwp_load_css', array( $this, 'facetwp_load_css' ), 10, 1 );
-
-		if ( class_exists( 'LSX_Currencies' ) ) {
-			add_filter( 'facetwp_render_output', array( $this, 'slide_price_lsx_currencies' ), 10, 2 );
-		} else {
-			add_filter( 'facetwp_render_output', array( $this, 'slide_price_to_currencies' ), 10, 2 );
-		}
+		add_filter( 'facetwp_render_output', array( $this, 'slide_price_to_currencies' ), 10, 2 );
+		add_action( 'wp_enqueue_scripts', array( $this, 'assets' ) );
 	}
 
+	/**
+	 * Load the destination facet styles when FacetWP is active.
+	 *
+	 * Countries and regions are flat checkboxes; these rules hide a region
+	 * until its country is ticked.
+	 *
+	 * @return void
+	 */
+	public function assets() {
+		if ( ! function_exists( 'FWP' ) ) {
+			return;
+		}
+
+		wp_enqueue_style( 'to-search-destination-facet', LSX_TO_SEARCH_URL . 'assets/css/destination-facet.css', array(), LSX_TO_SEARCH_VER );
+	}
 	/**
 	 *	Alter the rows and include extra facets rows for the continents
 	 */
 	function facetwp_index_row_data( $rows, $params ) {
-		switch ( $params['facet']['source'] ) {
+		switch ( ( $params['facet']['source'] ?? '' ) ) {
 			case 'cf/destination_to_tour':
 			case 'cf/destination_to_accommodation':
 				$countries = array();
@@ -112,12 +113,12 @@ class LSX_TO_Search_FacetWP extends LSX_TO_Search {
 		$custom_field = false;
 		$meta_key = false;
 
-		preg_match( '/cf\//', $class->facet['source'], $custom_field );
-		preg_match( '/_to_/', $class->facet['source'], $meta_key );
+		preg_match( '/cf\//', ( $class->facet['source'] ?? '' ), $custom_field );
+		preg_match( '/_to_/', ( $class->facet['source'] ?? '' ), $meta_key );
 
 		if ( ! empty( $custom_field ) && ! empty( $meta_key ) ) {
 
-			if ( ( 'cf/destination_to_accommodation' === $class->facet['source'] || 'cf/destination_to_tour' === $class->facet['source'] ) && ! empty( tour_operator()->options['display']['enable_search_continent_filter'] ) && ( '0' === (string) $params['depth'] ) ) {
+			if ( ( 'cf/destination_to_accommodation' === ( $class->facet['source'] ?? '' ) || 'cf/destination_to_tour' === ( $class->facet['source'] ?? '' ) ) && ! empty( tour_operator()->options['display']['enable_search_continent_filter'] ) && ( '0' === (string) $params['depth'] ) ) {
 				$title = '';
 			} else {
 				$title = get_the_title( $params['facet_value'] );
@@ -131,7 +132,7 @@ class LSX_TO_Search_FacetWP extends LSX_TO_Search {
 		}
 
 		// If its a price, save the value as a standard number.
-		if ( 'cf/price' === $class->facet['source'] ) {
+		if ( 'cf/price' === ( $class->facet['source'] ?? '' ) ) {
 			$params['facet_value'] = preg_replace( '/[^0-9.]/', '', $params['facet_value'] );
 			$params['facet_value'] = ltrim( $params['facet_value'], '.' );
 			#$params['facet_value'] = number_format( (int) $params['facet_value'], 2 );
@@ -139,7 +140,7 @@ class LSX_TO_Search_FacetWP extends LSX_TO_Search {
 		}
 
 		// If its a duration, save the value as a standard number.
-		if ( 'cf/duration' === $class->facet['source'] ) {
+		if ( 'cf/duration' === ( $class->facet['source'] ?? '' ) ) {
 			$params['facet_value'] = preg_replace( '/[^0-9 ]/', '', $params['facet_value'] );
 			$params['facet_value'] = trim( $params['facet_value'] );
 			$params['facet_value'] = explode( ' ', $params['facet_value'] );
@@ -151,171 +152,6 @@ class LSX_TO_Search_FacetWP extends LSX_TO_Search {
 		return $params;
 	}
 
-	/**
-	 * Register the global post types.
-	 *
-	 * @return    null
-	 */
-	public function facet_sort_options( $options, $params ) {
-		global $wp_query;
-
-		//unset($options['distance']);
-
-		$search_slug = false;
-		$option_slug = false;
-
-		if ( is_search() ) {
-			$option_slug = '';
-			$engine = get_query_var( 'engine' );
-
-			if ( false !== $engine && 'default' !== $engine && '' !== $engine ) {
-				$search_slug = $engine;
-			} else {
-				$search_slug = 'display';
-			}
-		} elseif ( is_post_type_archive( array_keys( $this->post_types ) ) || is_tax( array_keys( $this->taxonomies ) ) ) {
-			$obj = get_queried_object();
-			if ( isset( $obj->name ) && (in_array( $obj->name,array_keys( $this->post_types ) ) || in_array( $obj->name,array_keys( $this->taxonomies ) )) ) {
-				$search_slug = $obj->name;
-				$option_slug = 'archive_';
-			}
-		}
-
-		if ( ( 'default' === $params['template_name'] || 'wp' === $params['template_name'] )
-			&& false !== $search_slug && false !== $this->options && isset( $this->options[ $search_slug ][ 'disable_' . $option_slug . 'price_sorting' ] )
-			&& 'on' === $this->options[ $search_slug ][ 'disable_' . $option_slug . 'price_sorting' ] ) {
-					null;
-			// Do nothing
-
-		} elseif ( 'tour' === $search_slug || 'accommodation' === $search_slug || 'display' === $search_slug ) {
-			$options['price_asc'] = array(
-				'label' => __( 'Price (Highest)', 'lsx' ),
-				'query_args' => array(
-					'orderby' => 'meta_value_num',
-					'meta_key' => 'price',
-					'order' => 'DESC',
-				),
-			);
-
-			$options['price_desc'] = array(
-				'label' => __( 'Price (Lowest)', 'lsx' ),
-				'query_args' => array(
-					'orderby' => 'meta_value_num',
-					'meta_key' => 'price',
-					'order' => 'ASC',
-				),
-			);
-		}
-
-		if ( ( 'default' === $params['template_name'] || 'wp' === $params['template_name'] )
-			&& false !== $search_slug && false !== $this->options && isset( $this->options[ $search_slug ][ 'disable_' . $option_slug . 'date_sorting' ] )
-			&& 'on' === $this->options[ $search_slug ][ 'disable_' . $option_slug . 'date_sorting' ] ) {
-
-			unset( $options['date_desc'] );
-			unset( $options['date_asc'] );
-		}
-
-		if ( ( 'default' === $params['template_name'] || 'wp' === $params['template_name'] )
-			&& false !== $search_slug && false !== $this->options && isset( $this->options[ $search_slug ][ 'disable_' . $option_slug . 'az_sorting' ] )
-			&& 'on' === $this->options[ $search_slug ][ 'disable_' . $option_slug . 'az_sorting' ] ) {
-
-			unset( $options['title_desc'] );
-			unset( $options['title_asc'] );
-		}
-
-		return $options;
-	}
-
-
-	/**
-	 * Display facet search.
-	 */
-	public function display_facet_search() {
-		?>
-		<div class="col-xs-12 facetwp-item facetwp-form">
-			<form class="search-form to-search-form" action="/" method="get">
-				<div class="input-group">
-					<div class="field">
-						<input class="search-field form-control" name="s" type="search" placeholder="<?php esc_html_e( 'Search', 'to-search' ); ?>..." autocomplete="off" value="<?php echo get_search_query(); ?>">
-					</div>
-					<div class="field submit-button">
-						<button class="search-submit btn" type="submit"><?php esc_html_e( 'Search', 'to-search' ); ?></button>
-					</div>
-					<?php if ( 'display' !== $this->search_slug ) { ?>
-						<input name="engine" type="hidden" value="<?php echo esc_attr( $this->search_slug ); ?>">
-					<?php } ?>
-				</div>
-			</form>
-		</div>
-		<?php
-	}
-
-	/**
-	 * Display facet default.
-	 */
-	public function display_facet_default( $facet ) {
-		?>
-		<div class="col-xs-12 facetwp-item">
-			<h3 class="lsx-to-search-title"><?php echo wp_kses_post( $this->facet_data[ $facet ]['label'] ); ?></h3>
-			<?php echo do_shortcode( '[facetwp facet="' . $facet . '"]' ); ?>
-		</div>
-		<?php
-	}
-
-	/**
-	 * Change FaceWP pagination HTML to be equal main pagination (WP-PageNavi)
-	 */
-	public function facetwp_pager_html( $output, $params ) {
-		$output = '';
-		$page = (int) $params['page'];
-		$per_page = (int) $params['per_page'];
-		$total_pages = (int) $params['total_pages'];
-
-		if ( 1 < $total_pages ) {
-			$output .= '<div class="lsx-pagination-wrapper facetwp-custom">';
-			$output .= '<div class="lsx-pagination">';
-			// $output .= '<span class="pages">Page '. $page .' of '. $total_pages .'</span>';
-
-			if ( 1 < $page ) {
-				$output .= '<a class="prev page-numbers facetwp-page" rel="prev" data-page="' . ( $page - 1 ) . '">«</a>';
-			}
-
-			$temp = false;
-
-			for ( $i = 1; $i <= $total_pages; $i++ ) {
-				if ( $i == $page ) {
-					$output .= '<span class="page-numbers current">' . $i . '</span>';
-				} elseif ( ( $page - 2 ) < $i && ( $page + 2 ) > $i ) {
-					$output .= '<a class="page-numbers facetwp-page" data-page="' . $i . '">' . $i . '</a>';
-				} elseif ( ( $page - 2 ) >= $i && $page > 2 ) {
-					if ( ! $temp ) {
-						$output .= '<span class="page-numbers dots">...</span>';
-						$temp = true;
-					}
-				} elseif ( ( $page + 2 ) <= $i && ( $page + 2 ) <= $total_pages ) {
-					$output .= '<span class="page-numbers dots">...</span>';
-					break;
-				}
-			}
-
-			if ( $page < $total_pages ) {
-				$output .= '<a class="next page-numbers facetwp-page" rel="next" data-page="' . ( $page + 1 ) . '">»</a>';
-			}
-
-			$output .= '</div>';
-			$output .= '</div>';
-		}
-
-		return $output;
-	}
-
-	/**
-	 * Change FaceWP result count HTML
-	 */
-	public function facetwp_result_count( $output, $params ) {
-		$output = $params['total'];
-		return $output;
-	}
 
 	/**
 	 * Checks the facet source value and outputs the destination facet HTML if needed.
@@ -333,7 +169,7 @@ class LSX_TO_Search_FacetWP extends LSX_TO_Search {
 			'cf/destination_to_review',
 			'cf/destination_to_vehicle',
 		);
-		if ( in_array( $params['facet']['source'], $possible_keys ) ) {
+		if ( in_array( $params['facet']['source'] ?? '', $possible_keys, true ) ) {
 			$output = $this->destination_facet_render( $params );
 		}
 		return $output;
@@ -517,27 +353,6 @@ class LSX_TO_Search_FacetWP extends LSX_TO_Search {
 		return $temp_html;
 	}
 
-	public function slide_facet_html( $html, $args ) {
-		if ( 'slider' === $args['facet']['type'] ) {
-			$html = str_replace( 'class="facetwp-slider-reset"', 'class="btn btn-md facetwp-slider-reset"', $html );
-		}
-
-		return $html;
-	}
-
-	public function facetwp_load_css( $boolean ) {
-		$boolean = false;
-		return $boolean;
-	}
-
-	public function slide_price_lsx_currencies( $output, $params ) {
-		// if ( ! empty( $output['settings']['price'] ) ) {
-		// 	// @TODO
-		// }
-
-		return $output;
-	}
-
 	public function slide_price_to_currencies( $output, $params ) {
 		if ( ! empty( $output['settings']['price'] ) ) {
 			$currency = '';
@@ -558,42 +373,6 @@ class LSX_TO_Search_FacetWP extends LSX_TO_Search {
 
 		return $output;
 	}
-	/**
-	 * Overrides the search facet HTML
-	 * @param $output
-	 * @param $params
-	 *
-	 * @return string
-	 */
-	public function search_facet_html( $output, $params ) {
-		if ( 'search' == $params['facet']['type'] ) {
-
-			$value = (array) $params['selected_values'];
-			$value = empty( $value ) ? '' : stripslashes( $value[0] );
-			$placeholder = isset( $params['facet']['placeholder'] ) ? $params['facet']['placeholder'] : __( 'Search...', 'lsx-search' );
-			$placeholder = facetwp_i18n( $placeholder );
-
-			ob_start();
-			?>
-			<div class="col-xs-12 facetwp-item facetwp-form">
-				<div class="search-form to-search-form">
-					<div class="input-group facetwp-search-wrap">
-						<div class="field">
-							<input class="facetwp-search search-field form-control" type="text" placeholder="<?php echo esc_attr( $placeholder ); ?>" autocomplete="off" value="<?php echo esc_attr( $value ); ?>">
-						</div>
-
-						<div class="field submit-button">
-							<button class="search-submit btn facetwp-btn" type="submit"><?php esc_html_e( 'Search', 'lsx-search' ); ?></button>
-						</div>
-					</div>
-				</div>
-			</div>
-			<?php
-			$output = ob_get_clean();
-		}
-		return $output;
-	}
 }
 
-global $lsx_to_search_fwp;
-$lsx_to_search_fwp = new LSX_TO_Search_FacetWP();
+new LSX_TO_Search_FacetWP();

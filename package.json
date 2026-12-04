@@ -1,17 +1,11 @@
 {
   "name": "to-search",
-  "version": "1.4.3",
-  "description": "Tour Operators add-on for LSX",
+  "version": "2.0.0",
+  "description": "Connects Tour Operator to FacetWP for block themes",
   "scripts": {
-    "start": "wp-scripts start",
-    "build": "wp-scripts build",
-    "build:css": "gulp compile-css",
-    "build:js": "gulp compile-js",
     "build:pot": "gulp wordpress-pot",
     "build:mo": "wp i18n make-mo languages",
-    "lint:js": "wp-scripts lint-js src",
-    "lint:css": "wp-scripts lint-style",
-    "watch": "gulp watch"
+    "lint:css": "wp-scripts lint-style \"assets/css/**/*.css\""
   },
   "repository": {
     "type": "git",

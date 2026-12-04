@@ -4,8 +4,8 @@ name: Sentry release
 # (tour-operator-server and tour-operator-frontend), on developers' local sites
 # only, which are git checkouts. Tour Operator's includes/sentry.php tags each
 # error with to-search@<version>+<short commit>, so this creates the same
-# release in Sentry for every push: linked commits (for suspect commits) and
-# source maps for build/**/*.js (readable browser stack traces).
+# release in Sentry for every push, with linked commits (for suspect commits).
+# Since 2.0.0 the plugin ships no JavaScript, so there are no source maps.
 on:
   push:
     branches: ["master"]
@@ -47,38 +47,6 @@ jobs:
           # Must match lsx_to_sentry_component_release() in Tour Operator's includes/sentry.php.
           echo "release=to-search@${version}+${GITHUB_SHA::7}" >> "$GITHUB_OUTPUT"
 
-      - uses: actions/setup-node@v7
-        if: env.SENTRY_AUTH_TOKEN != ''
-        with:
-          node-version-file: '.nvmrc'
-          cache: 'npm'
-
-      - run: npm ci
-        if: env.SENTRY_AUTH_TOKEN != ''
-
-      - name: Build with hidden source maps
-        if: env.SENTRY_AUTH_TOKEN != ''
-        env:
-          SENTRY_SOURCEMAPS: '1'
-        run: npm run build
-
-      # A map only lines up with the exact JS file local sites run, which is the
-      # committed one. Drop the maps of any JS file this build changed.
-      - name: Keep only maps that match the committed build/
-        if: env.SENTRY_AUTH_TOKEN != ''
-        id: build
-        run: |
-          changed=$(git diff --name-only -- 'build/*.js' 'build/**/*.js')
-          for file in $changed; do
-            echo "::warning file=$file::Fresh build differs from the committed file; its source map is not uploaded. Rebuild and commit build/ to fix."
-            rm -f "$file.map"
-          done
-          if find build -name '*.js.map' | grep -q .; then
-            echo "has_maps=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "has_maps=false" >> "$GITHUB_OUTPUT"
-          fi
-
       - name: Create the Sentry release
         if: env.SENTRY_AUTH_TOKEN != ''
         uses: getsentry/action-release@2e505a70ff06dac263413242aa3617fec90134e5 # v3.9.1
@@ -89,9 +57,4 @@ jobs:
           projects: tour-operator-server tour-operator-frontend
           set_commits: auto
           ignore_missing: true
-          sourcemaps: ${{ steps.build.outputs.has_maps == 'true' && './build' || '' }}
-          url_prefix: '~/wp-content/plugins/to-search/build'
-          # Sites run the committed files, which have no debug IDs, so match maps
-          # by release and URL instead of injecting debug IDs into this build.
-          inject: false
           finalize: true
