@@ -1,0 +1,22 @@
+/**
+ * Tour Operator Search: destination facet.
+ *
+ * The destination facet lists countries, then each country's regions, as
+ * flat FacetWP checkboxes. A region shows once its country is ticked. With
+ * the Tour Operator "continent filter" on, countries show once their
+ * continent is ticked. Only hiding is set here, so the theme keeps control
+ * of how a shown option looks.
+ */
+.facetwp-checkbox.country:not(.continent-checked),
+.facetwp-checkbox.region:not(.country-checked) {
+	display: none;
+}
+
+.facetwp-checkbox.region,
+.continent-visible .facetwp-checkbox.country {
+	margin-inline-start: 1.25rem;
+}
+
+.continent-visible .facetwp-checkbox.region {
+	margin-inline-start: 2.5rem;
+}

@@ -1,40 +1,21 @@
 === Tour Operator Search ===
 Contributors: feedmymedia
 Donate link: https://donate.lsdev.biz/
-Tags: lsx, tour operator, facetwp, search, gutenberg
+Tags: tour operator, facetwp, search, filters, block theme
 Requires at least: 5.3
 Tested up to: 5.6
 Requires PHP: 7.2
-Stable tag: 1.4.2
+Stable tag: 2.0.0
 License: GPLv3 or later 
 License URI: https://www.gnu.org/licenses/gpl-3.0.en.html
 
-Welcome to the [Tour Operator Search extension](https://tour-operator.lsdev.biz/extensions/search/).
+Tour Operator Search connects the [Tour Operator plugin](https://tour-operator.lsdev.biz) to [FacetWP](https://facetwp.com) on block themes.
 
-If you haven't yet had the chance to [install and configure the Tour Operator Plugin](https://tour-operator.lsdev.biz), you should do that before proceeding here! 
+* Indexes Tour Operator connections for FacetWP: destination names and depths, prices and durations.
+* Renders the destination facet as countries with their regions.
+* Adds the "Tour Operator Search: Filters" block pattern, built from your FacetWP facets (needs FacetWP Blocks).
 
-So here's a little info on the Tour Operator Search Extension; it adds robust search functionality to your Tour Operator website by enhancing Search capabilities. 
-
-Our favourite part, the Search extension is integrated with FacetWP. So if you are looking to display filters on your search results, this is the plugin for you. 
-
-Remember that in order to use this, the FacetWP plugin installed. The [Tour Operator plugin](https://tour-operator.lsdev.biz/) adds settings to enable or disable facets/filters on archive pages.
-
-== Works with the LSX Theme == 
-
-The [Tour Operator Plugin](https://tour-operator.lsdev.biz/) and [Extensions](https://tour-operator.lsdev.biz/extensions/) are designed to work seamlessly with the LSX theme. 
-
-We are always updating our software to add functionality, and maintain latest security protocols. 
-
-== Gutenberg Compatible Plugin == 
-
-Have you updated to the new WordPress Gutenberg editor? We've got you covered! The Tour Operator Search Plugin has been optimized for the Gutenberg update. 
-
-Check out our [Tour Operator dedicated website](https://tour-operator.lsdev.biz/) to check out all our available extensions and features.
-
-== It's free, and always will be. == 
-We’re firm believers in open source - that’s why this extension is free, and that won't change. 
-
-We are constantly maintaining and updating our extension so you have the latest and greatest abilities on your LSX Theme powered site. 
+Version 2.0.0 removed the LSX theme integration. Sites still on the LSX theme should stay on 1.4.x.
 
 == Tour Operator Search Documentation == 
 

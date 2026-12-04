@@ -1,5 +1,28 @@
 # Change log
 
+## [[2.0.0]](https://github.com/lightspeedwp/to-search/releases/tag/2.0.0) - Unreleased
+
+Tour Operator Search now only connects Tour Operator to FacetWP for block themes. **Breaking:** the LSX theme integration is removed. Sites still on the LSX theme should stay on 1.4.x.
+
+### Added
+- "Tour Operator Search: Filters" block pattern (`to-search/filters`), built from the site's FacetWP facets: the search facet and selections, a Filters sidebar with each facet in a Details block and Reset, the result count and sort, a Query Loop of tours and the pager. Needs FacetWP Blocks. The `to_search_pattern_post_type` filter changes the post type (default `tour`).
+- `assets/css/destination-facet.css`: the only front-end CSS left. It hides a region until its country is ticked (and a country until its continent is ticked).
+
+### Removed
+- The search template (`templates/search.php`), which called LSX functions and stopped with a fatal error on block themes.
+- Pretty search URLs: the `?s=` redirect to `/search/<words>/`, the `engine` query handling and the Yoast SEO JSON-LD search URL change.
+- LSX layout, sidebar and content hooks, the `lsx_to_search_top` and `lsx_to_search_bottom` template tags, LSX customizer colours and the LSX body classes.
+- The `[lsx_search_form]` shortcode and the "Search" block (`to-search/to-search-block`).
+- The search settings in the Tour Operator settings tabs, and the price sorting they controlled.
+- Hiding posts and pages from every site search.
+- The Bootstrap markup that replaced FacetWP's search facet, pager and slider reset, and the `facetwp_result_count` override. FacetWP's own markup is used.
+- Turning off FacetWP's CSS. Themes decide that now (`facetwp_load_css`).
+- `to-search.css`, `to-search.js` and the jQuery touchSwipe and slideandswipe scripts, the block build, and the CI and Sentry build steps for them.
+- `class-to-search-destination-facet.php`, which was never loaded.
+
+### Fixed
+- "Undefined array key source" warnings when a facet has no data source (search, pager, sort and reset facets).
+
 ## [[1.4.3]](https://github.com/lightspeedwp/to-search/releases/tag/1.4.3) - Unreleased
 
 ### Added
