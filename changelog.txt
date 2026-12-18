@@ -22,6 +22,7 @@ Tour Operator Search now only connects Tour Operator to FacetWP for block themes
 
 ### Fixed
 - "Undefined array key source" warnings when a facet has no data source (search, pager, sort and reset facets).
+- "Undefined array key" warning in the destination facet when a selected destination is not in the facet's values, for example from an old or edited URL.
 
 ## [[1.4.3]](https://github.com/lightspeedwp/to-search/releases/tag/1.4.3) - Unreleased
 

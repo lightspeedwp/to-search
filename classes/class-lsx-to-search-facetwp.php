@@ -213,8 +213,10 @@ class LSX_TO_Search_FacetWP {
 		$additional_values = array();
 		if ( ! empty( $selected_values ) ) {
 			foreach ( $selected_values as $selected ) {
-				if ( $depths[ $selected ] > $current_depth ) {
-					$current_depth = $depths[ $selected ];
+				// A selected value can be missing from the values, for example from an old or edited URL.
+				$selected_depth = $depths[ $selected ] ?? 0;
+				if ( $selected_depth > $current_depth ) {
+					$current_depth = $selected_depth;
 				}
 			}
 			$current_depth++;
